@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Love 💕</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Romantic Serif & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: {
+                            50: '#FFF5F7',
+                            100: '#FCE4EC',
+                            200: '#F8BBD0',
+                            300: '#F48FB1',
+                            400: '#EC6A96',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FDF6EC',
+                            200: '#F5E6D3',
+                            300: '#EAD4BC',
+                        },
+                        roseText: {
+                            dark: '#5D3A3E',
+                            muted: '#8A5C62',
+                            accent: '#B74E64',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean, flat, minimalist pastel aesthetic */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #FDF6F0;
+            color: #5D3A3E;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Explicit classic Apple iOS emoji font stack */
+        .ios-emoji {
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        /* Fullscreen Canvas for Petals, Hearts, Confetti & Kisses */
+        #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Clean Flat Card Style */
+        .clean-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EEDAD3;
+            box-shadow: 0 12px 36px rgba(140, 92, 98, 0.08);
+        }
+
+        /* Letter Card Style */
+        .letter-card {
+            background-color: #FAF0EC;
+            border: 1.5px solid #EEDAD3;
+            box-shadow: 0 18px 45px rgba(140, 92, 98, 0.1);
+        }
+
+        /* Stage transition animations */
+        .stage {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(14px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+        }
+
+        .stage.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Clean Romantic Title */
+        .clean-title {
+            text-shadow: 0 2px 10px rgba(253, 246, 240, 0.9);
+        }
+
+        /* Solid Minimalist Primary Button */
+        .btn-primary {
+            background-color: #D88A97;
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(216, 138, 151, 0.3);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary:hover {
+            background-color: #C97282;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(201, 114, 130, 0.35);
+        }
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Solid Minimalist Secondary Button */
+        .btn-secondary {
+            background-color: #FAF0EC;
+            color: #7D5459;
+            border: 1.5px solid #EEDAD3;
+            box-shadow: 0 4px 12px rgba(140, 92, 98, 0.05);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-secondary:hover {
+            background-color: #F5E5DF;
+            color: #C97282;
+        }
+        .btn-secondary:active {
+            transform: scale(0.96);
+        }
+
+        /* Fullscreen Canvas for Petals, Hearts, Confetti & Kisses */
+        #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Soft ambient glowing orbs in background */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -25px) scale(1.1); }
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(253, 246, 236, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 20px 50px rgba(183, 78, 100, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        /* Letter Card Style */
+        .letter-card {
+            background: linear-gradient(180deg, rgba(255, 252, 247, 0.92) 0%, rgba(252, 236, 241, 0.88) 100%);
+            backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(244, 143, 177, 0.45);
+            box-shadow: 0 25px 60px rgba(183, 78, 100, 0.16), 0 0 0 6px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Stage transition animations */
+        .stage {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95) translateY(16px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+        }
+
+        .stage.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Glowing Romantic Text */
+        .glow-title {
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.95),
+                         0 0 45px rgba(244, 143, 177, 0.7),
+                         0 4px 12px rgba(183, 78, 100, 0.25);
+        }
+
+        /* Tactile Primary Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #E87A9A 0%, #B74E64 100%);
+            color: #FFFBF7;
+            box-shadow: 0 10px 25px rgba(183, 78, 100, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 30px rgba(183, 78, 100, 0.45);
+        }
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        /* Tactile Secondary Button */
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.85);
+            color: #8A5C62;
+            border: 1.5px solid rgba(244, 143, 177, 0.55);
+            box-shadow: 0 6px 18px rgba(183, 78, 100, 0.1);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-secondary:hover {
+            background: #FFF5F7;
+            color: #B74E64;
+        }
+        .btn-secondary:active {
+            transform: scale(0.95);
+        }
+
+        /* Shake Animation for Playful Refusal */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px) rotate(-2deg); }
+            30%, 60%, 90% { transform: translateX(8px) rotate(2deg); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Heartbeat Animation */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.13); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        /* Gentle Float Animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+
+        /* Progress Bar for Intro */
+        @keyframes fillProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .intro-progress {
+            animation: fillProgress 4.2s linear forwards;
+        }
+
+        /* Runaway Button Smooth Transition */
+        #btn-no-love {
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        /* Custom Toast Notification */
+        #toast-box {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate(-50%, -20px) scale(0.92);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toast-box.show {
+            transform: translate(-50%, 0) scale(1);
+            opacity: 1;
+        }
+
+        /* Delicate custom scrollbar for the letter on very small screens */
+        .letter-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-scroll::-webkit-scrollbar-track {
+            background: rgba(248, 187, 208, 0.2);
+            border-radius: 10px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: rgba(183, 78, 100, 0.35);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="select-none">
+
+    <!-- Fullscreen Canvas for Petals, Hearts, Confetti & Kisses -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Playful Floating Toast Message (Replaces alerts!) -->
+    <div id="toast-box" class="fixed top-6 left-1/2 z-50 w-[90%] max-w-sm">
+        <div class="clean-card rounded-2xl px-5 py-3.5 text-center border border-[#EEDAD3] shadow-lg">
+            <p id="toast-text" class="text-sm sm:text-base font-semibold text-[#C97282] leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STAGE 1: Grand Opening / Intro Screen      -->
+    <!-- ========================================== -->
+    <section id="stage-1" class="stage active cursor-pointer" onclick="skipIntro()">
+        <div class="relative z-10 text-center px-4 max-w-2xl mx-auto">
+            <div class="inline-block mb-4 animate-heartbeat text-6xl sm:text-7xl">
+                <span class="ios-emoji">❤️</span>
+            </div>
+            <h1 class="font-serif text-5xl sm:text-7xl font-bold text-[#C97282] clean-title tracking-wide leading-tight mb-4">
+                Happy Birthday,<br>
+                <span class="italic font-medium text-[#5D3A3E]">My Love</span>
+            </h1>
+            <p class="text-[#8A5C62] text-sm sm:text-base font-medium tracking-widest uppercase opacity-90 mt-6">
+                Для найдорожчої і найріднішої красуні <span class="ios-emoji">✨</span>
+            </p>
+            <!-- Clean Flat loading bar -->
+            <div class="w-48 h-1.5 bg-[#EEDAD3] rounded-full mx-auto mt-8 overflow-hidden">
+                <div class="h-full bg-[#C97282] rounded-full intro-progress"></div>
+            </div>
+            <p class="text-[11px] text-[#8A5C62]/70 mt-3">(Натисни будь-де, щоб перейти швидше)</p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STAGE 2: The Playful Love Question         -->
+    <!-- ========================================== -->
+    <section id="stage-2" class="stage">
+        <div class="clean-card rounded-[2rem] p-8 sm:p-11 max-w-md w-full text-center relative z-10 animate-float">
+            <div class="text-5xl mb-5 animate-heartbeat inline-block"><span class="ios-emoji">🥰</span></div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#5D3A3E] leading-snug mb-3">
+                Я вітаю тебе!
+            </h2>
+            <p class="text-[#8A5C62] text-base sm:text-lg font-medium mb-8 leading-relaxed">
+                Але спершу запитаю:<br>
+                <span class="font-serif italic text-xl sm:text-2xl text-[#C97282] font-semibold block mt-2">
+                    Ти любиш мене?
+                </span>
+            </p>
+
+            <div class="flex items-center justify-center gap-4 min-h-[56px]">
+                <button id="btn-yes-love" onclick="handleLoveYes()" class="btn-primary px-9 py-3.5 rounded-full font-semibold text-base sm:text-lg tracking-wide cursor-pointer">
+                    Так <span class="ios-emoji">❤️</span>
+                </button>
+                <!-- Placeholder slot for the runaway button so layout stays balanced initially -->
+                <div id="no-btn-placeholder" class="inline-block">
+                    <button id="btn-no-love" class="btn-secondary px-9 py-3.5 rounded-full font-semibold text-base sm:text-lg cursor-pointer">
+                        Ні
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STAGE 3: Choice Panel (Read or Not)        -->
+    <!-- ========================================== -->
+    <section id="stage-3" class="stage">
+        <div id="stage-3-card" class="clean-card rounded-[2rem] p-8 sm:p-11 max-w-md w-full text-center relative z-10">
+            <div class="text-5xl mb-4"><span class="ios-emoji">💌</span></div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#5D3A3E] mb-3">
+                Я так і знав! <span class="ios-emoji">😘</span>
+            </h2>
+            <p class="text-[#8A5C62] text-base mb-8 leading-relaxed">
+                Я підготував для тебе дещо особливе. То що далі?))
+            </p>
+
+            <div class="flex flex-col gap-3.5">
+                <button onclick="handleReadGreeting()" class="btn-primary w-full py-4 px-6 rounded-full font-semibold text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2">
+                    <span>Прочитати привітання</span>
+                    <span class="ios-emoji">💌</span>
+                </button>
+                <button id="btn-dont-read" onclick="handleDontRead()" class="btn-secondary w-full py-3.5 px-6 rounded-full font-medium text-base cursor-pointer flex items-center justify-center gap-2">
+                    <span>Не читати</span>
+                    <span class="ios-emoji">🙈</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STAGE 4: The Birthday Greeting Letter      -->
+    <!-- ========================================== -->
+    <section id="stage-4" class="stage">
+        <div class="letter-card rounded-[2rem] p-6 sm:p-10 max-w-lg w-full max-h-[88vh] flex flex-col relative z-10">
+            <!-- Decorative Corner Hearts -->
+            <div class="flex items-center justify-between text-[#D88A97] text-lg mb-2 px-1">
+                <span>❦</span>
+                <span class="font-serif italic text-[#C97282] text-sm tracking-widest uppercase font-semibold">Тобі, кохана</span>
+                <span>❦</span>
+            </div>
+
+            <div class="letter-scroll overflow-y-auto pr-1 sm:pr-2 text-center sm:text-left space-y-4 my-2 flex-1">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#C97282] text-center mb-4">
+                    З Днем народження, моя рідна! <span class="ios-emoji">🌹</span>
+                </h2>
+                
+                <p class="text-[#5D3A3E] text-sm sm:text-base leading-relaxed font-medium">
+                    Сьогодні найпрекрасніший день, адже саме в цей день з’явилася на світ ти — людина, яка робить моє життя яскравішим, теплішим і щасливішим.
+                </p>
+
+                <p class="text-[#5D3A3E] text-sm sm:text-base leading-relaxed font-medium">
+                    Дякую тобі за кожну твою усмішку, за ніжний погляд, за тепло, яке ти даруєш просто тим, що ти є поруч. Ти неймовірна, добра, чарівна і найкраща у світі!
+                </p>
+
+                <p class="text-[#5D3A3E] text-sm sm:text-base leading-relaxed font-medium">
+                    Я бажаю тобі безмежного щастя, щоб твої очі завжди світилися від радості, а кожна твоя мрія неодмінно здійснювалася. Обіцяю завжди бути поруч, підтримувати тебе і робити все, щоб ти почувалася найкоханішою дівчиною на планеті.
+                </p>
+
+                <p class="font-serif italic text-xl sm:text-2xl text-[#C97282] text-center pt-2 font-semibold">
+                    Люблю тебе безмежно! <span class="ios-emoji">❤️</span>
+                </p>
+            </div>
+
+            <div class="pt-5 mt-2 border-t border-[#EEDAD3] text-center">
+                <button onclick="goToStage(5)" class="btn-primary w-full py-4 px-8 rounded-full font-semibold text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2">
+                    <span>Перейти до подарунка</span>
+                    <span class="ios-emoji">🎁</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STAGE 5: The Gift Question                 -->
+    <!-- ========================================== -->
+    <section id="stage-5" class="stage">
+        <div id="stage-5-card" class="clean-card rounded-[2rem] p-8 sm:p-11 max-w-md w-full text-center relative z-10">
+            <div class="text-6xl mb-5 animate-float inline-block"><span class="ios-emoji">🎁</span></div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#5D3A3E] leading-snug mb-3">
+                А тепер головне питання...
+            </h2>
+            <p class="font-serif italic text-xl sm:text-2xl text-[#C97282] font-semibold mb-8">
+                Хочеш отримати подарунок? <span class="ios-emoji">🎁</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button onclick="handleGiftYes()" class="btn-primary w-full sm:w-auto px-10 py-4 rounded-full font-semibold text-base sm:text-lg cursor-pointer">
+                    Так <span class="ios-emoji">❤️</span>
+                </button>
+                <button id="btn-gift-no" onclick="handleGiftNo()" class="btn-secondary w-full sm:w-auto px-10 py-4 rounded-full font-medium text-base sm:text-lg cursor-pointer">
+                    Ні
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STAGE 6: Grand Finale Screen               -->
+    <!-- ========================================== -->
+    <section id="stage-6" class="stage">
+        <div class="clean-card rounded-[2.25rem] p-8 sm:p-12 max-w-md w-full text-center relative z-10">
+            <div class="flex justify-center items-center gap-3 mb-4 text-5xl">
+                <span class="ios-emoji animate-float" style="animation-delay: 0s;">💋</span>
+                <span class="ios-emoji animate-heartbeat text-6xl">❤️</span>
+                <span class="ios-emoji animate-float" style="animation-delay: 0.7s;">🎁</span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#C97282] mb-4 leading-tight">
+                З Днем народження,<br>моя найдорожча! <span class="ios-emoji">✨</span>
+            </h2>
+
+            <p class="text-[#5D3A3E] text-base sm:text-lg leading-relaxed mb-6 font-medium">
+                Твій подарунок уже чекає на тебе просто зараз...<br>
+                Подивись на мене і обійми міцніше! <span class="ios-emoji">🥰</span>
+            </p>
+
+            <div class="flex flex-col gap-3 mt-4">
+                <button onclick="fireGrandSalute()" class="btn-primary w-full py-3.5 px-6 rounded-full font-semibold text-base cursor-pointer flex items-center justify-center gap-2">
+                    <span>Ще салют із сердечок!</span>
+                    <span class="ios-emoji">🥳</span>
+                </button>
+                <button onclick="replayAll()" class="btn-secondary w-full py-3 px-6 rounded-full font-medium text-sm cursor-pointer">
+                    Подивитись ще раз ↺
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subtle Floating Confetti Poppers Button (always accessible after intro) -->
+    <button id="btn-extra-sparkle" onclick="fireQuickBurst()" title="Більше сердечок!"
+        class="fixed bottom-4 right-4 z-30 w-12 h-12 rounded-full clean-card flex items-center justify-center text-xl shadow-md opacity-0 pointer-events-none transition-all duration-500 hover:scale-110 active:scale-95 cursor-pointer">
+        <span class="ios-emoji">🥳</span>
+    </button>
+
+    <script>
+        /* ==============================================================
+           1. CANVAS PARTICLE ENGINE (Petals, Hearts, Confetti, Kisses)
+           ============================================================== */
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        let ambientMode = 'intro'; // 'intro' (heavy waterfall) | 'soft' (gentle petals/hearts) | 'finale'
+
+        const colors = ['#E53935', '#F06292', '#F8BBD0', '#B74E64', '#FFD54F', '#FFFFFF', '#FF8A80'];
+
+        class Particle {
+            constructor(opts = {}) {
+                this.type = opts.type || 'petal'; // 'petal', 'heart', 'confetti', 'kiss', 'sparkle'
+                this.x = opts.x !== undefined ? opts.x : Math.random() * width;
+                this.y = opts.y !== undefined ? opts.y : -30 - Math.random() * 60;
+                this.size = opts.size || (this.type === 'kiss' ? 24 : 10 + Math.random() * 14);
+                this.vx = opts.vx !== undefined ? opts.vx : (Math.random() - 0.5) * 2.2;
+                this.vy = opts.vy !== undefined ? opts.vy : (1.8 + Math.random() * 2.8);
+                this.rotation = Math.random() * Math.PI * 2;
+                this.vRot = (Math.random() - 0.5) * 0.08;
+                this.opacity = opts.opacity !== undefined ? opts.opacity : (0.75 + Math.random() * 0.25);
+                this.color = opts.color || colors[Math.floor(Math.random() * colors.length)];
+                this.gravity = opts.gravity !== undefined ? opts.gravity : 0;
+                this.life = opts.life || 1;
+                this.decay = opts.decay || 0;
+                this.sway = Math.random() * Math.PI * 2;
+                this.swaySpeed = 0.02 + Math.random() * 0.03;
+            }
+
+            update() {
+                this.sway += this.swaySpeed;
+                this.vy += this.gravity;
+                this.x += this.vx + (this.gravity === 0 ? Math.sin(this.sway) * 0.8 : 0);
+                this.y += this.vy;
+                this.rotation += this.vRot;
+                if (this.decay > 0) {
+                    this.life -= this.decay;
+                    this.opacity = Math.max(0, this.life);
+                }
+            }
+
+            draw(c) {
+                if (this.opacity <= 0.01) return;
+                c.save();
+                c.globalAlpha = this.opacity;
+                c.translate(this.x, this.y);
+                c.rotate(this.rotation);
+
+                if (this.type === 'petal') {
+                    // Realistic soft rose petal shape
+                    c.fillStyle = this.color;
+                    c.beginPath();
+                    c.moveTo(0, -this.size * 0.6);
+                    c.bezierCurveTo(this.size * 0.8, -this.size * 0.6, this.size * 0.8, this.size * 0.6, 0, this.size * 0.8);
+                    c.bezierCurveTo(-this.size * 0.8, this.size * 0.6, -this.size * 0.8, -this.size * 0.6, 0, -this.size * 0.6);
+                    c.fill();
+                } else if (this.type === 'heart') {
+                    // Vector heart
+                    const s = this.size * 0.55;
+                    c.fillStyle = this.color;
+                    c.beginPath();
+                    c.moveTo(0, s * 0.35);
+                    c.bezierCurveTo(0, 0, -s, 0, -s, s * 0.35);
+                    c.bezierCurveTo(-s, s * 0.9, 0, s * 1.25, 0, s * 1.5);
+                    c.bezierCurveTo(0, s * 1.25, s, s * 0.9, s, s * 0.35);
+                    c.bezierCurveTo(s, 0, 0, 0, 0, s * 0.35);
+                    c.fill();
+                } else if (this.type === 'confetti') {
+                    c.fillStyle = this.color;
+                    c.fillRect(-this.size * 0.4, -this.size * 0.2, this.size * 0.8, this.size * 0.4);
+                } else if (this.type === 'kiss') {
+                    c.font = `${this.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+                    c.textAlign = 'center';
+                    c.textBaseline = 'middle';
+                    c.fillText('💋', 0, 0);
+                } else if (this.type === 'sparkle') {
+                    c.fillStyle = '#FFF9C4';
+                    c.beginPath();
+                    c.arc(0, 0, this.size * 0.22, 0, Math.PI * 2);
+                    c.fill();
+                }
+
+                c.restore();
+            }
+        }
+
+        // Pre-fill Stage 1 intro waterfall for immediate wow effect
+        function spawnIntroWaterfallBurst() {
+            for (let i = 0; i < 65; i++) {
+                const isHeart = Math.random() > 0.55;
+                particles.push(new Particle({
+                    type: isHeart ? 'heart' : 'petal',
+                    x: Math.random() * width,
+                    y: Math.random() * height * 1.1 - height * 0.2,
+                    color: isHeart
+                        ? ['#E53935', '#EC407A', '#F06292'][Math.floor(Math.random() * 3)]
+                        : ['#C62828', '#E53935', '#D81B60', '#F06292'][Math.floor(Math.random() * 4)],
+                    vy: 2.5 + Math.random() * 3.5,
+                    size: 11 + Math.random() * 14
+                }));
+            }
+        }
+
+        // Burst effect from a point (for buttons, celebrations)
+        function createBurst(x, y, count = 40, types = ['heart', 'confetti', 'petal']) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 9;
+                const t = types[Math.floor(Math.random() * types.length)];
+                particles.push(new Particle({
+                    type: t,
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.5,
+                    gravity: 0.14,
+                    size: t === 'kiss' ? 24 + Math.random() * 10 : 10 + Math.random() * 10,
+                    life: 1,
+                    decay: 0.008 + Math.random() * 0.008
+                }));
+            }
+        }
+
+        // Confetti cannons (Хлопушки) from bottom corners
+        function fireCannons() {
+            const origins = [
+                { x: 0, y: height * 0.9, baseAngle: -Math.PI / 3 },
+                { x: width, y: height * 0.9, baseAngle: -2 * Math.PI / 3 }
+            ];
+            origins.forEach(origin => {
+                for (let i = 0; i < 45; i++) {
+                    const angle = origin.baseAngle + (Math.random() - 0.5) * 0.7;
+                    const speed = 9 + Math.random() * 11;
+                    const r = Math.random();
+                    const type = r < 0.12 ? 'kiss' : (r < 0.48 ? 'heart' : (r < 0.78 ? 'confetti' : 'petal'));
+                    particles.push(new Particle({
+                        type,
+                        x: origin.x,
+                        y: origin.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        gravity: 0.16,
+                        size: type === 'kiss' ? 28 : 10 + Math.random() * 10,
+                        life: 1,
+                        decay: 0.0045 + Math.random() * 0.005
+                    }));
+                }
+            });
+        }
+
+        function fireGrandSalute() {
+            fireCannons();
+            setTimeout(() => fireCannons(), 350);
+            setTimeout(() => createBurst(width * 0.5, height * 0.35, 50, ['heart', 'kiss', 'sparkle']), 500);
+        }
+
+        function fireQuickBurst() {
+            createBurst(width * 0.5, height * 0.5, 35, ['heart', 'petal', 'kiss', 'confetti']);
+        }
+
+        let frameCount = 0;
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            frameCount++;
+
+            // Continuous ambient spawning
+            if (ambientMode === 'intro') {
+                if (frameCount % 2 === 0) {
+                    const isHeart = Math.random() > 0.5;
+                    particles.push(new Particle({
+                        type: isHeart ? 'heart' : 'petal',
+                        color: isHeart
+                            ? ['#E53935', '#EC407A', '#F06292'][Math.floor(Math.random() * 3)]
+                            : ['#C62828', '#D32F2F', '#D81B60', '#F48FB1'][Math.floor(Math.random() * 4)],
+                        vy: 3 + Math.random() * 3.8,
+                        size: 11 + Math.random() * 15
+                    }));
+                }
+            } else if (ambientMode === 'soft') {
+                if (frameCount % 14 === 0) {
+                    particles.push(new Particle({
+                        type: Math.random() > 0.45 ? 'petal' : 'heart',
+                        color: ['#F48FB1', '#F8BBD0', '#EC407A', '#E57373'][Math.floor(Math.random() * 4)],
+                        vy: 1.0 + Math.random() * 1.6,
+                        size: 9 + Math.random() * 10,
+                        opacity: 0.65
+                    }));
+                }
+            } else if (ambientMode === 'finale') {
+                if (frameCount % 5 === 0) {
+                    const t = Math.random() < 0.15 ? 'kiss' : (Math.random() < 0.55 ? 'heart' : 'petal');
+                    particles.push(new Particle({
+                        type: t,
+                        color: ['#E53935', '#EC407A', '#F06292', '#FFD54F'][Math.floor(Math.random() * 4)],
+                        vy: 1.8 + Math.random() * 2.4,
+                        size: t === 'kiss' ? 22 : 10 + Math.random() * 11,
+                        opacity: 0.85
+                    }));
+                }
+            }
+
+            // Update & draw particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw(ctx);
+                if (p.y > height + 60 || p.life <= 0 || p.x < -80 || p.x > width + 80) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        /* ==============================================================
+           2. STAGE NAVIGATION & INTERACTIONS
+           ============================================================== */
+        let currentStage = 1;
+        let introTimer = null;
+
+        function goToStage(num) {
+            document.getElementById(`stage-${currentStage}`).classList.remove('active');
+            currentStage = num;
+            setTimeout(() => {
+                document.getElementById(`stage-${currentStage}`).classList.add('active');
+            }, 120);
+
+            const sparkleBtn = document.getElementById('btn-extra-sparkle');
+            if (num >= 2) {
+                sparkleBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                sparkleBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            if (num === 1) ambientMode = 'intro';
+            else if (num === 6) ambientMode = 'finale';
+            else ambientMode = 'soft';
+        }
+
+        function skipIntro() {
+            if (currentStage !== 1) return;
+            clearTimeout(introTimer);
+            goToStage(2);
+        }
+
+        // Toast Helper (replaces alert)
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            text.textContent = msg;
+            box.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('show');
+            }, 2600);
+        }
+
+        function triggerShake(elId) {
+            const el = document.getElementById(elId);
+            el.classList.remove('animate-shake');
+            void el.offsetWidth; // restart animation
+            el.classList.add('animate-shake');
+        }
+
+        /* --- STAGE 2: Runaway "Ні" Button --- */
+        const noLoveBtn = document.getElementById('btn-no-love');
+        let noLoveMoved = false;
+
+        function moveNoButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            if (!noLoveMoved) {
+                // Move button to body so fixed positioning works cleanly relative to viewport
+                const rect = noLoveBtn.getBoundingClientRect();
+                noLoveBtn.style.position = 'fixed';
+                noLoveBtn.style.left = rect.left + 'px';
+                noLoveBtn.style.top = rect.top + 'px';
+                noLoveBtn.style.zIndex = '60';
+                document.body.appendChild(noLoveBtn);
+                noLoveMoved = true;
+            }
+
+            const btnW = noLoveBtn.offsetWidth || 100;
+            const btnH = noLoveBtn.offsetHeight || 50;
+            const pad = 20;
+
+            const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+            const maxY = Math.max(pad, window.innerHeight - btnH - pad);
+
+            const newX = pad + Math.random() * (maxX - pad);
+            const newY = pad + Math.random() * (maxY - pad);
+
+            noLoveBtn.style.left = `${newX}px`;
+            noLoveBtn.style.top = `${newY}px`;
+
+            // Spawn a tiny playful heart at its new spot
+            createBurst(newX + btnW / 2, newY + btnH / 2, 6, ['heart']);
+        }
+
+        noLoveBtn.addEventListener('mouseenter', moveNoButton);
+        noLoveBtn.addEventListener('click', moveNoButton);
+        noLoveBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+
+        function handleLoveYes() {
+            // Hide runaway button cleanly
+            noLoveBtn.style.display = 'none';
+            createBurst(width / 2, height / 2, 65, ['heart', 'kiss', 'confetti']);
+            setTimeout(() => goToStage(3), 550);
+        }
+
+        /* --- STAGE 3: "Не читати" Playful Phrases --- */
+        const dontReadPhrases = [
+            "Ну а нашо я старався? 🥺",
+            "Ця відповідь неправильна 🙈",
+            "Спробуй ще раз, сонечко 😘",
+            "Ну а якщо подумати🙃",
+            "Серйозно? Натискай прочитати! ❤️"
+        ];
+        let dontReadIdx = 0;
+
+        function handleDontRead() {
+            showToast(dontReadPhrases[dontReadIdx]);
+            dontReadIdx = (dontReadIdx + 1) % dontReadPhrases.length;
+            triggerShake('stage-3-card');
+        }
+
+        function handleReadGreeting() {
+            createBurst(width / 2, height / 2, 55, ['petal', 'heart', 'confetti']);
+            setTimeout(() => goToStage(4), 350);
+        }
+
+        /* --- STAGE 5: Gift Question "Ні" Playful Phrases --- */
+        const giftNoPhrases = [
+            "Ну а нашо я старався? 🥺",
+            "Ця відповідь неправильна 🙈",
+            "Спробуй ще раз, кицюнько 😘",
+            "Та ну, ти ж знаєш куди тиснути)))",
+            "Серйозно? Ти точно хочеш цей подарунок! 🎁"
+        ];
+        let giftNoIdx = 0;
+
+        function handleGiftNo() {
+            showToast(giftNoPhrases[giftNoIdx]);
+            giftNoIdx = (giftNoIdx + 1) % giftNoPhrases.length;
+            triggerShake('stage-5-card');
+        }
+
+        function handleGiftYes() {
+            fireGrandSalute();
+            setTimeout(() => goToStage(6), 300);
+        }
+
+        /* --- Replay Everything --- */
+        function replayAll() {
+            // Restore runaway button back into Stage 2 card
+            const placeholder = document.getElementById('no-btn-placeholder');
+            noLoveBtn.style.display = '';
+            noLoveBtn.style.position = '';
+            noLoveBtn.style.left = '';
+            noLoveBtn.style.top = '';
+            noLoveBtn.style.zIndex = '';
+            placeholder.appendChild(noLoveBtn);
+            noLoveMoved = false;
+
+            // Restart intro animation
+            goToStage(1);
+            spawnIntroWaterfallBurst();
+            clearTimeout(introTimer);
+            introTimer = setTimeout(() => {
+                if (currentStage === 1) goToStage(2);
+            }, 4300);
+        }
+
+        /* ==============================================================
+           3. START ON WINDOW LOAD
+           ============================================================== */
+        window.onload = function () {
+            spawnIntroWaterfallBurst();
+            animate();
+            introTimer = setTimeout(() => {
+                if (currentStage === 1) goToStage(2);
+            }, 4300);
+        };
+    </script>
+</body>
+</html>
